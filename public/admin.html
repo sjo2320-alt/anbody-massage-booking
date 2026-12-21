@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>예약 관리</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f2,#1a1412);--card:light-dark(#fff,#251d1a);--ink:light-dark(#231a16,#f3ebe4);--mute:light-dark(#6e5f57,#b7a69b);--line:light-dark(#e8ddd3,#3a2f2a);--band:#2e2420;--acc:#f08a4b;--soft:light-dark(#fde9dc,#3d2a1f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif}
+header{background:var(--band);color:#f6ede4;padding:24px max(5vw,16px)}
+h1{font:400 32px/1.1 "Gowun Dodum",sans-serif;margin:0}
+main{padding:24px max(5vw,16px);max-width:1240px;margin:0 auto}
+form{display:flex;gap:8px;flex-wrap:wrap;max-width:420px}
+input{font:16px inherit;flex:1;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#2a1508;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.day{margin-top:28px}
+.day h2{font:400 22px "Gowun Dodum",sans-serif;margin:0 0 8px}
+.day.past{opacity:.55}
+.item{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.item b{font-size:18px}
+.item small{color:var(--mute);display:block}
+em{font-style:normal;font-size:13px;background:var(--soft);color:var(--ink);padding:1px 8px;border-radius:10px}
+.memo{color:var(--mute);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#err{color:#d9483b;min-height:1.5em}
+@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>예약 관리</h1></header>
+<main>
+ <form id="login">
+  <input id="pw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호" aria-label="관리자 비밀번호">
+  <button class="pri">들어가기</button>
+ </form>
+ <p id="err" role="status"></p>
+ <div id="panel" hidden>
+  <div class="top"><span id="count"></span><button type="button" id="reload">새로고침</button></div>
+  <div id="list"></div>
+ </div>
+</main>
+<script type="module">
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const WD=["일","월","화","수","목","금","토"];
+const fmtD=s=>{const[y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d);return `${m}월 ${d}일 (${WD[t.getDay()]})`};
+let pw="";try{pw=sessionStorage.getItem("adm")||""}catch{}
+async function call(opt={}){
+ const r=await fetch("/api/admin",{...opt,headers:{"Content-Type":"application/json","x-admin-password":pw}});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||"오류"),{status:r.status});return j;
+}
+async function load(){
+ $("err").textContent="";
+ try{
+  const {list,today}=await call();
+  try{sessionStorage.setItem("adm",pw)}catch{}
+  $("login").hidden=true;$("panel").hidden=false;
+  const up=list.filter(r=>r.date>=today);
+  $("count").textContent=`다가오는 예약 ${up.length}건`;
+  const by={};list.forEach(r=>(by[r.realDate||r.date]??=[]).push(r));
+  $("list").innerHTML=Object.keys(by).length?Object.entries(by).map(([d,rs])=>`<section class="day${d<today?" past":""}"><h2>${esc(fmtD(d))}${d===today?" · 오늘":""}</h2>${rs.map(r=>`<div class="item"><div><b>${(r.startMin??0)>=1440?"새벽 ":""}${esc(r.start)}</b><small>~ ${esc(r.end)}</small></div><div><strong>${esc(r.name)}</strong>${({en:" <em>영어</em>",zh:" <em>중국어</em>",ja:" <em>일본어</em>"})[r.lang]||""} · ${esc(r.phone)}<small>${esc(r.course)} ${esc(r.min)}분 · ${esc(r.people)}명 · ${Number(r.price).toLocaleString("ko-KR")}원</small>${r.memo?`<div class="memo">요청: ${esc(r.memo)}</div>`:""}</div><button type="button" data-id="${esc(r.id)}">취소</button></div>`).join("")}</section>`).join(""):"<p>아직 예약이 없어요.</p>";
+ }catch(e){
+  if(e.status===401){$("login").hidden=false;$("panel").hidden=true;pw="";try{sessionStorage.removeItem("adm")}catch{}}
+  $("err").textContent=e.message;
+ }
+}
+$("login").addEventListener("submit",e=>{e.preventDefault();pw=$("pw").value;load()});
+$("reload").addEventListener("click",load);
+$("list").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-id]");if(!b)return;
+ if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="정말 취소?";setTimeout(()=>{b.dataset.sure="";b.textContent="취소"},4000);return}
+ b.disabled=true;
+ try{await call({method:"POST",body:JSON.stringify({action:"cancel",id:b.dataset.id})});load()}catch(err){b.disabled=false;$("err").textContent=err.message}
+});
+load();
+setInterval(()=>{if(!$("panel").hidden&&!document.hidden)load()},60000);
+}
+</script>
+</body>
+</html>

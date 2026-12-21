@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANBODY MASSAGE · Booking</title>
+<meta name="description" content="ANBODY MASSAGE online booking · 온라인 예약 · 在线预约 · オンライン予約">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf7f3;--card:#fff;--ink:#1f1a17;--mute:#7a6d64;--line:#e6ddd4;--dark:#211b18;--acc:#c8784a;--soft:#f6e9df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Jost","Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--dark);color:#f4ece4;padding:18px max(5vw,16px) 30px}
+.bar{max-width:720px;margin:0 auto;display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:600;letter-spacing:.18em;font-size:15px}
+.langs{display:flex;gap:4px;flex-wrap:wrap}
+.langs button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #57483f;background:transparent;color:#f4ece4;font-size:14px}
+.langs button[aria-pressed=true]{background:#f4ece4;color:var(--dark);border-color:#f4ece4}
+h1{max-width:720px;margin:28px auto 0;font-weight:500;font-size:clamp(36px,8vw,52px);line-height:1.05;letter-spacing:.04em}
+.lead{max-width:720px;margin:10px auto 0;color:#cbbcb0}
+main{max-width:720px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+section{margin-top:32px}
+h2{font-size:20px;font-weight:500;margin:0 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 small{font-size:14px;color:var(--mute);font-weight:400}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-top:-18px;box-shadow:0 10px 30px rgba(33,27,24,.08)}
+.item{padding:16px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item h3{margin:0;font-size:19px;font-weight:600;letter-spacing:.06em}
+.item p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:48px;padding:6px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);display:flex;gap:10px;align-items:baseline}
+.opt b{font-weight:600}
+.opt span{color:var(--mute);font-size:15px}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.opt[aria-pressed=true] span{color:var(--ink)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.day{flex:none;scroll-snap-align:start;width:64px;padding:8px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--card);text-align:center;line-height:1.3}
+.day b{display:block;font-size:21px;font-weight:600}
+.day small{color:var(--mute);font-size:13px}
+.day:disabled{opacity:.4;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.slot{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-weight:500}
+.night{grid-column:1/-1;font-size:14px;color:var(--mute);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.slot:disabled{background:transparent;color:#b9ada4;text-decoration:line-through;cursor:not-allowed;border-style:dashed}
+.day[aria-pressed=true],.slot[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.fields{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input{font-size:16px;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);width:100%}
+.stepper{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:12px;background:var(--card);width:max-content}
+.stepper button{width:52px;height:48px;border:0;background:transparent;font-size:22px}
+.stepper button:disabled{opacity:.3}
+.stepper output{min-width:64px;text-align:center;font-weight:600}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.check input{width:20px;min-height:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.sum{margin-top:28px;background:var(--dark);color:#f4ece4;border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;box-shadow:0 -8px 24px rgba(33,27,24,.12)}
+.sum p{margin:0;font-size:14px;color:#cbbcb0}
+.sum strong{font-size:24px;font-weight:600}
+.go{grid-column:1/-1;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:17px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+#msg{grid-column:1/-1;font-size:14px;color:#f1c3a4;min-height:1.2em}
+.done{margin-top:24px;background:var(--soft);border:1.5px solid var(--acc);border-radius:16px;padding:20px}
+.done h2{margin-bottom:4px}
+.done p{margin:4px 0}
+.done button{margin-top:10px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:10px;background:transparent}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px 40px;letter-spacing:.08em}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <nav class="langs" aria-label="Language">
+   <button type="button" data-lang="en">English</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="ko">한국어</button>
+  </nav>
+ </div>
+ <h1>ANBODY<br>MASSAGE</h1>
+ <p class="lead" data-t="lead"></p>
+</header>
+
+<main>
+ <div class="menu" id="menu" role="group"></div>
+
+ <div class="done" id="done" hidden>
+  <h2 data-t="doneH"></h2>
+  <p id="doneTxt"></p>
+  <p class="hint" data-t="doneNote"></p>
+  <button type="button" id="again" data-t="again"></button>
+ </div>
+
+ <section>
+  <h2><span data-t="dateH"></span><small id="monthLbl"></small></h2>
+  <div class="days" id="days"></div>
+ </section>
+
+ <section>
+  <h2><span data-t="timeH"></span><small id="slotInfo"></small></h2>
+  <div class="slots" id="slots"></div>
+  <p class="hint" id="slotHint"></p>
+ </section>
+
+ <section>
+  <h2 data-t="infoH"></h2>
+  <div class="fields">
+   <label><span data-t="peopleL"></span>
+    <div class="stepper"><button type="button" id="minus" aria-label="−">−</button><output id="pplOut">1</output><button type="button" id="plus" aria-label="+">+</button></div>
+   </label>
+   <label><span data-t="nameL"></span><input id="name" autocomplete="name" maxlength="30"></label>
+   <label><span data-t="phoneL"></span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24"></label>
+   <label class="check"><input type="checkbox" id="agree"><span data-t="agree"></span></label>
+  </div>
+ </section>
+
+ <div class="sum">
+  <p id="sumLine">—</p>
+  <strong id="sumPrice">₩0</strong>
+  <button class="go" id="go" type="button" disabled data-t="go"></button>
+  <div id="msg" role="status"></div>
+ </div>
+</main>
+<footer>ANBODY MASSAGE</footer>
+
+<script type="module">
+{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const hm=m=>`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+const disp=m=>hm(m%1440);
+const toMin=s=>{const[h,m]=s.split(":").map(Number);return h*60+m};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const parseD=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+const T={
+ko:{night:"자정 이후 · 다음 날 새벽",late:(o,l)=>`${o} 부터 · 마지막 예약 새벽 ${l}`,loc:"ko-KR",lead:"원하는 메뉴와 시간을 고르고 이름과 연락처만 남기면 예약이 끝나요.",dateH:"날짜",timeH:"시간",infoH:"예약자 정보",peopleL:"인원",nameL:"이름",phoneL:"연락처",phoneP:"010-1234-5678",
+ agree:"예약 확인을 위해 이름과 연락처를 수집하는 데 동의합니다.",go:"예약하기",doneH:"예약이 접수되었어요",doneNote:"변경·취소는 매장으로 연락해 주세요.",again:"다른 예약 하기",
+ min:"분",ppl:n=>n+"명",today:"오늘",off:"휴무",pick:"먼저 위 메뉴판에서 메뉴를 골라 주세요.",loading:"예약 현황을 불러오는 중…",free:n=>`예약 가능 ${n}개 · 줄 그어진 시간은 마감`,full:"남은 시간이 없어요. 다른 날짜를 골라 주세요.",
+ needMenu:"메뉴를 선택해 주세요.",needTime:"시간을 선택해 주세요.",needInfo:"이름, 연락처, 동의 항목을 채워 주세요.",booking:"예약 중…",loadFail:"불러오지 못했어요. 새로고침해 주세요.",
+ thanks:(d,b,n)=>`${d} ${b.start}–${b.end} · ${b.course} ${b.min}분 · ${b.people}명. ${n}님, 감사합니다.`,
+ err:{taken:"방금 다른 분이 이 시간을 예약했어요. 다른 시간을 골라 주세요.",time:"예약할 수 없는 시간이에요.",date:"예약할 수 없는 날짜예요.",input:"입력 내용을 확인해 주세요.",server:"예약을 저장하지 못했어요. 잠시 후 다시 시도해 주세요."}},
+en:{night:"After midnight · early morning of the next day",late:(o,l)=>`From ${o} · last booking ${l} (after midnight)`,loc:"en-US",lead:"Choose a treatment and a time, leave your name and phone number, and you're booked. No sign-in needed.",dateH:"Date",timeH:"Time",infoH:"Your details",peopleL:"Guests",nameL:"Name",phoneL:"Phone number",phoneP:"+1 555 123 4567",
+ agree:"I agree to share my name and phone number to confirm this booking.",go:"Book now",doneH:"Your booking is confirmed",doneNote:"To change or cancel, please contact the shop.",again:"Make another booking",
+ min:" min",ppl:n=>n+(n>1?" guests":" guest"),today:"Today",off:"Closed",pick:"Choose a treatment from the menu above first.",loading:"Checking availability…",free:n=>`${n} times available · crossed-out times are taken`,full:"No times left. Please pick another date.",
+ needMenu:"Please choose a treatment.",needTime:"Please choose a time.",needInfo:"Please fill in your name, phone number and the consent box.",booking:"Booking…",loadFail:"Couldn't load. Please refresh.",
+ thanks:(d,b,n)=>`${d}, ${b.start}–${b.end} · ${b.course} ${b.min} min · ${T.en.ppl(b.people)}. Thank you, ${n}!`,
+ err:{taken:"Someone just booked this time. Please choose another.",time:"That time can't be booked.",date:"That date can't be booked.",input:"Please check your details.",server:"Couldn't save your booking. Please try again shortly."}},
+zh:{night:"午夜以后 · 次日凌晨",late:(o,l)=>`${o} 起 · 最晚预约凌晨 ${l}`,loc:"zh-CN",lead:"选择项目和时间，留下姓名和电话即可完成预约，无需注册登录。",dateH:"日期",timeH:"时间",infoH:"预约信息",peopleL:"人数",nameL:"姓名",phoneL:"电话",phoneP:"+86 138 0000 0000",
+ agree:"我同意提供姓名和电话用于确认预约。",go:"立即预约",doneH:"预约成功",doneNote:"如需更改或取消，请联系店铺。",again:"再预约一次",
+ min:"分钟",ppl:n=>n+"人",today:"今天",off:"休息",pick:"请先在上方菜单中选择项目。",loading:"正在查询可预约时间…",free:n=>`可预约 ${n} 个时段 · 划线时段已约满`,full:"当天已约满，请选择其他日期。",
+ needMenu:"请选择项目。",needTime:"请选择时间。",needInfo:"请填写姓名、电话并勾选同意。",booking:"预约中…",loadFail:"加载失败，请刷新页面。",
+ thanks:(d,b,n)=>`${d} ${b.start}–${b.end} · ${b.course} ${b.min}分钟 · ${b.people}人。${n}，谢谢您！`,
+ err:{taken:"该时段刚被预约，请选择其他时间。",time:"该时间无法预约。",date:"该日期无法预约。",input:"请检查填写内容。",server:"预约未能保存，请稍后再试。"}},
+ja:{night:"深夜0時以降 · 翌日の早朝",late:(o,l)=>`${o} から · 最終受付 深夜 ${l}`,loc:"ja-JP",lead:"メニューと時間を選び、お名前と電話番号を入力するだけで予約完了。ログイン不要です。",dateH:"日付",timeH:"時間",infoH:"ご予約者情報",peopleL:"人数",nameL:"お名前",phoneL:"電話番号",phoneP:"+81 90 1234 5678",
+ agree:"予約確認のため、お名前と電話番号の提供に同意します。",go:"予約する",doneH:"ご予約を承りました",doneNote:"変更・キャンセルはお店までご連絡ください。",again:"別の予約をする",
+ min:"分",ppl:n=>n+"名",today:"今日",off:"休み",pick:"まず上のメニューからお選びください。",loading:"空き状況を確認中…",free:n=>`予約可能 ${n}枠 · 線の入った時間は満席`,full:"この日は満席です。別の日をお選びください。",
+ needMenu:"メニューをお選びください。",needTime:"時間をお選びください。",needInfo:"お名前・電話番号を入力し、同意にチェックしてください。",booking:"予約中…",loadFail:"読み込めませんでした。再読み込みしてください。",
+ thanks:(d,b,n)=>`${d} ${b.start}–${b.end} · ${b.course} ${b.min}分 · ${b.people}名。${n}様、ありがとうございます。`,
+ err:{taken:"この時間はたった今埋まりました。別の時間をお選びください。",time:"この時間は予約できません。",date:"この日は予約できません。",input:"入力内容をご確認ください。",server:"予約を保存できませんでした。しばらくしてからお試しください。"}}
+};
+const guess=()=>{const l=(navigator.language||"en").toLowerCase();return l.startsWith("ko")?"ko":l.startsWith("zh")?"zh":l.startsWith("ja")?"ja":"en"};
+let lang;try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||guess()}catch{lang=guess()}
+if(!T[lang])lang="en";
+const L=()=>T[lang];
+// 매장은 한국에 있으므로 "지금 시각"은 항상 한국 시간으로 계산
+const kstMin=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));const m=+p.hour*60+ +p.minute;return SHOP&&SHOP.lastMin>=1440&&m<=SHOP.lastMin-1440?m+1440:m};
+const won=n=>"₩"+n.toLocaleString("en-US");
+const realDate=(d,m)=>{if(m<1440)return d;const t=parseD(d);t.setDate(t.getDate()+1);return ymd(t)};
+const fmtDay=s=>parseD(s).toLocaleDateString(L().loc,{month:"short",day:"numeric",weekday:"short"});
+
+let SHOP=null,COURSES=[],TODAY=null,taken=new Set(),busy=false,loading=true,lastErr="";
+const state={course:null,min:null,date:null,start:null,people:1};
+const course=()=>COURSES.find(c=>c.id===state.course);
+
+async function api(path,opt){
+ const r=await fetch(path,opt);const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(j.error||""),{status:r.status,code:j.code||"server"});
+ return j;
+}
+
+function drawMenu(){
+ $("menu").innerHTML=COURSES.map(c=>`<div class="item"><h3>${esc(c.name)}</h3><p>${esc(c.sub?.[lang]||"")}</p><div class="opts">${c.options.map(o=>`<button type="button" class="opt" data-c="${esc(c.id)}" data-m="${o.min}" aria-pressed="${state.course===c.id&&state.min===o.min}"><b>${o.min}${lang==="en"?"M":L().min}</b><span>${won(o.price)}</span></button>`).join("")}</div></div>`).join("");
+}
+function drawDays(){
+ const t=parseD(TODAY),list=[];
+ for(let i=0;i<SHOP.days;i++){const d=new Date(t);d.setDate(t.getDate()+i);list.push(d)}
+ if(!state.date)state.date=ymd(list.find(d=>!SHOP.closedWeekdays.includes(d.getDay())));
+ $("days").innerHTML=list.map((d,i)=>{const k=ymd(d),off=SHOP.closedWeekdays.includes(d.getDay());
+  return `<button type="button" class="day" data-d="${k}" aria-pressed="${state.date===k}" ${off?"disabled":""}><small>${esc(d.toLocaleDateString(L().loc,{weekday:"short"}))}</small><b>${d.getDate()}</b><small>${off?L().off:i===0?L().today:esc(d.toLocaleDateString(L().loc,{month:"short"}))}</small></button>`}).join("");
+ $("monthLbl").textContent=parseD(state.date).toLocaleDateString(L().loc,{year:"numeric",month:"long"});
+}
+function drawSlots(){
+ if(!state.min){$("slots").innerHTML="";$("slotHint").textContent=L().pick;$("slotInfo").textContent="";return}
+ const isToday=state.date===TODAY,nowM=kstMin();
+ const opts=[];
+ for(let m=SHOP.openMin;m<=SHOP.lastMin;m+=SHOP.step)opts.push(m);
+ let free=0;
+ $("slots").innerHTML=opts.map(m=>{let ok=!(isToday&&m<=nowM+30);for(let x=m;x<m+state.min;x+=SHOP.step)if(taken.has(hm(x)))ok=false;if(ok)free++;
+  return (m===1440?`<p class="night">${esc(L().night)}</p>`:"")+`<button type="button" class="slot" data-m="${m}" aria-pressed="${state.start===m}" ${ok&&!loading?"":"disabled"}>${disp(m)}</button>`}).join("");
+ $("slotInfo").textContent=L().late(SHOP.open,SHOP.lastStart);
+ $("slotHint").textContent=loading?L().loading:free?L().free(free):L().full;
+}
+function drawSum(){
+ const c=course(),o=c?.options.find(x=>x.min===state.min);
+ const parts=[];
+ if(c)parts.push(`${c.name} ${state.min}${L().min}`);
+ if(state.date)parts.push(state.start!=null?fmtDay(realDate(state.date,state.start))+" "+disp(state.start):fmtDay(state.date));
+ parts.push(L().ppl(state.people));
+ $("sumLine").textContent=parts.join(" · ");
+ $("sumPrice").textContent=won(o?o.price*state.people:0);
+ $("pplOut").textContent=state.people;
+ $("minus").disabled=state.people<=1;$("plus").disabled=SHOP?state.people>=SHOP.maxPeople:true;
+ const ready=o&&state.start!=null&&$("name").value.trim()&&$("phone").value.replace(/\D/g,"").length>=8&&$("agree").checked;
+ $("go").disabled=!ready||busy;
+ if(busy)return;
+ $("msg").textContent=lastErr||(!o?L().needMenu:state.start==null?L().needTime:!ready?L().needInfo:"");
+}
+function applyLang(){
+ document.documentElement.lang=lang==="zh"?"zh-CN":lang;
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=L()[e.dataset.t];if(typeof v==="string")e.textContent=v});
+ $("phone").placeholder=L().phoneP;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ if(SHOP){drawMenu();drawDays();drawSlots()}
+ drawSum();
+}
+async function loadTaken(){
+ loading=true;drawSlots();
+ const d=state.date;
+ try{const j=await api("/api/slots?date="+d);if(d===state.date)taken=new Set(j.taken)}
+ catch{$("slotHint").textContent=L().loadFail}
+ if(d!==state.date)return;
+ loading=false;
+ if(state.start!=null&&state.min){for(let x=state.start;x<state.start+state.min;x+=SHOP.step)if(taken.has(hm(x)))state.start=null}
+ drawSlots();drawSum();
+}
+
+document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;lang=b.dataset.lang;try{localStorage.setItem("lang",lang)}catch{}lastErr="";applyLang()});
+$("menu").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;state.course=b.dataset.c;state.min=+b.dataset.m;state.start=null;lastErr="";drawMenu();drawSlots();drawSum();$("days").scrollIntoView({behavior:"smooth",block:"center"})});
+$("days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b||b.disabled)return;state.date=b.dataset.d;state.start=null;lastErr="";drawDays();drawSum();loadTaken()});
+$("slots").addEventListener("click",e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;state.start=+b.dataset.m;lastErr="";drawSlots();drawSum()});
+$("minus").addEventListener("click",()=>{if(state.people>1){state.people--;drawSum()}});
+$("plus").addEventListener("click",()=>{if(state.people<SHOP.maxPeople){state.people++;drawSum()}});
+for(const id of["name","phone","agree"])$(id).addEventListener("input",()=>{lastErr="";drawSum()});
+$("again").addEventListener("click",()=>{$("done").hidden=true;scrollTo({top:0,behavior:"smooth"})});
+
+$("go").addEventListener("click",async()=>{
+ if(!state.min||state.start==null||busy)return;
+ busy=true;lastErr="";drawSum();$("msg").textContent=L().booking;
+ try{
+  const j=await api("/api/book",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+   course:state.course,min:state.min,date:state.date,start:hm(state.start),people:state.people,name:$("name").value,phone:$("phone").value,agree:$("agree").checked,lang})});
+  const b=j.booking;
+  $("doneTxt").textContent=L().thanks(fmtDay(b.realDate||b.date),b,$("name").value.trim());
+  $("done").hidden=false;
+  state.start=null;$("agree").checked=false;
+  busy=false;await loadTaken();
+  $("done").scrollIntoView({behavior:"smooth",block:"center"});
+ }catch(err){
+  busy=false;
+  lastErr=L().err[err.code]||L().err.server;
+  if(err.status===409){state.start=null;loadTaken()}
+  drawSum();
+ }
+});
+
+applyLang();
+(async()=>{
+ try{
+  const j=await api("/api/config");SHOP=j.shop;COURSES=j.courses;TODAY=j.today;
+  applyLang();loadTaken();
+ }catch{$("slotHint").textContent=L().loadFail}
+ setInterval(()=>{if(!busy&&!document.hidden&&SHOP)loadTaken()},60000);
+})();
+}
+</script>
+</body>
+</html>
