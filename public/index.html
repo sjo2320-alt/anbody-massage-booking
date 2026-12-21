@@ -270,7 +270,7 @@ async function api(path,opt){
  return j;
 }
 
-const IMG={sports:"1611073615830-9f76902c10fe","sports-aroma":"1544161515-4ab6ce6db874",aroma:"1596178060671-7a80dc8059ea","face-body":"1570172619644-dfd03ed5d881"};
+const IMG={sports:"1519823551278-64ac92734fb1","sports-aroma":"1544161515-4ab6ce6db874",aroma:"1515377905703-c4788e51af15","face-body":"1570172619644-dfd03ed5d881"};
 const img=id=>!IMG[id]?"":IMG[id].startsWith("http")?IMG[id]:`https://images.unsplash.com/photo-${IMG[id]}?w=900&q=70&auto=format&fit=crop`;
 function drawMenu(){
  $("menu").innerHTML=COURSES.map(c=>`<div class="item${state.course===c.id?" sel":""}"><div class="ph">${img(c.id)?`<img src="${img(c.id)}" alt="" loading="lazy" decoding="async">`:""}<h3>${esc(c.name)}</h3></div><div class="body"><span class="sub">${esc(c.sub?.[lang]||"")}</span><p>${esc(c.desc?.[lang]||"")}</p><div class="opts">${c.options.map(o=>`<button type="button" class="opt" data-c="${esc(c.id)}" data-m="${o.min}" aria-pressed="${state.course===c.id&&state.min===o.min}"><b>${o.min}${lang==="en"?" min":L().min}</b><span>${won(o.price)}</span></button>`).join("")}</div></div></div>`).join("");
