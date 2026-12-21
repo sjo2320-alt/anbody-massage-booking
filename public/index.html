@@ -126,7 +126,7 @@ section{scroll-margin-top:16px}
  <div class="bar">
   <span class="logo">ANBODY</span>
   <nav class="langs" aria-label="Language">
-   <button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en">English</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button>
+   <button type="button" data-lang="en">English</button><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button>
   </nav>
  </div>
  <div class="hero">
@@ -219,8 +219,7 @@ ja:{night:"深夜0時以降 · 翌日の早朝",late:(o,l)=>`${o} から · 最�
  thanks:(d,b,n)=>`${d} ${b.start}–${b.end} · ${b.course} ${b.min}分 · ${b.people}名。${n}様、ありがとうございます。`,
  err:{taken:"この時間はたった今埋まりました。別の時間をお選びください。",time:"この時間は予約できません。",date:"この日は予約できません。",input:"入力内容をご確認ください。",server:"予約を保存できませんでした。しばらくしてからお試しください。"}}
 };
-const guess=()=>{const l=(navigator.language||"en").toLowerCase();return l.startsWith("ko")?"ko":l.startsWith("zh")?"zh":l.startsWith("ja")?"ja":"en"};
-let lang;try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||guess()}catch{lang=guess()}
+let lang;try{lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||"en"}catch{lang="en"}
 if(!T[lang])lang="en";
 const L=()=>T[lang];
 // 매장은 한국에 있으므로 "지금 시각"은 항상 한국 시간으로 계산
