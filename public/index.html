@@ -198,7 +198,7 @@ function drawSlots(){
  const opts=[];
  for(let m=SHOP.openMin;m<=SHOP.lastMin;m+=SHOP.step)opts.push(m);
  let free=0;
- $("slots").innerHTML=opts.map(m=>{let ok=!(isToday&&m<=nowM+30);for(let x=m;x<m+state.min;x+=SHOP.step)if(taken.has(hm(x)))ok=false;if(ok)free++;
+ $("slots").innerHTML=opts.map(m=>{let ok=!(isToday&&m<=nowM);for(let x=m;x<m+state.min;x+=SHOP.step)if(taken.has(hm(x)))ok=false;if(ok)free++;
   return (m===1440?`<p class="night">${esc(L().night)}</p>`:"")+`<button type="button" class="slot" data-m="${m}" aria-pressed="${state.start===m}" ${ok&&!loading?"":"disabled"}>${disp(m)}</button>`}).join("");
  $("slotInfo").textContent=L().late(SHOP.open,SHOP.lastStart);
  $("slotHint").textContent=loading?L().loading:free?L().free(free):L().full;
