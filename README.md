@@ -32,6 +32,7 @@
 | `ADMIN_PASSWORD` | 관리자 화면 비밀번호 (길고 어렵게) |
 | `SOLAPI_API_KEY` | 솔라피 API Key |
 | `SOLAPI_API_SECRET` | 솔라피 API Secret |
+| `NTFY_TOPIC` | 휴대폰 푸시 알림용 주제 이름 (무료). ntfy 앱에서 같은 이름을 구독하면 예약 알림이 뜹니다. 남이 추측하지 못하게 길고 무작위로 정하세요. |
 | `CUSTOMER_SMS` | 손님에게도 확인 문자를 보내려면 `on` (한국어로 예약한 손님에게만 보냄) |
 
 5. **Deployments → 최신 배포 → Redeploy** (환경변수는 다시 배포해야 적용됩니다)
