@@ -6,84 +6,117 @@
 <title>ANBODY MASSAGE · Booking</title>
 <meta name="description" content="ANBODY MASSAGE online booking · 온라인 예약 · 在线预约 · オンライン予約">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap">
 <style>
-:root{color-scheme:light;--bg:#faf7f3;--card:#fff;--ink:#1f1a17;--mute:#7a6d64;--line:#e6ddd4;--dark:#211b18;--acc:#c8784a;--soft:#f6e9df}
+:root{color-scheme:dark;--bg:#0e0c0a;--card:#16130f;--card2:#1c1813;--ink:#f1e9df;--mute:#a39686;--line:#2e2820;--gold:#c8a36a;--gold2:#e3c896;--soft:rgba(200,163,106,.12);--serif:"Cormorant Garamond","Noto Serif KR",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Jost","Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 "Jost","Noto Sans KR","Apple SD Gothic Neo","PingFang SC","Hiragino Sans","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.01em}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header{background:var(--dark);color:#f4ece4;padding:18px max(5vw,16px) 30px}
-.bar{max-width:720px;margin:0 auto;display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-weight:600;letter-spacing:.18em;font-size:15px}
-.langs{display:flex;gap:4px;flex-wrap:wrap}
-.langs button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #57483f;background:transparent;color:#f4ece4;font-size:14px}
-.langs button[aria-pressed=true]{background:#f4ece4;color:var(--dark);border-color:#f4ece4}
-h1{max-width:720px;margin:28px auto 0;font-weight:500;font-size:clamp(36px,8vw,52px);line-height:1.05;letter-spacing:.04em}
-.lead{max-width:720px;margin:10px auto 0;color:#cbbcb0}
-main{max-width:720px;margin:0 auto;padding:0 max(4vw,16px) 40px}
-section{margin-top:32px}
-h2{font-size:20px;font-weight:500;margin:0 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-h2 small{font-size:14px;color:var(--mute);font-weight:400}
-.menu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-top:-18px;box-shadow:0 10px 30px rgba(33,27,24,.08)}
-.item{padding:16px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0}
-.item h3{margin:0;font-size:19px;font-weight:600;letter-spacing:.06em}
-.item p{margin:0 0 10px;color:var(--mute);font-size:14px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{min-height:48px;padding:6px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);display:flex;gap:10px;align-items:baseline}
-.opt b{font-weight:600}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* hero */
+header{position:relative;min-height:min(92vh,760px);display:flex;flex-direction:column;justify-content:space-between;padding:22px max(5vw,18px) 64px;color:#f6efe6;
+ background:linear-gradient(180deg,rgba(14,12,10,.55) 0%,rgba(14,12,10,.25) 40%,rgba(14,12,10,.92) 88%,var(--bg) 100%),url("https://images.unsplash.com/photo-1591343395082-e120087004b4?w=1800&q=70&auto=format&fit=crop") center 35%/cover no-repeat}
+.bar{width:100%;max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--serif);font-weight:500;letter-spacing:.32em;font-size:15px}
+.langs{display:flex;gap:2px;flex-wrap:wrap}
+.langs button{min-height:36px;padding:0 12px;border:0;border-bottom:1px solid transparent;background:transparent;color:rgba(246,239,230,.7);font-size:13px;letter-spacing:.08em}
+.langs button[aria-pressed=true]{color:var(--gold2);border-bottom-color:var(--gold)}
+.hero{width:100%;max-width:1040px;margin:0 auto}
+.eyebrow{margin:0 0 18px;color:var(--gold2);font-size:12px;letter-spacing:.42em;text-transform:uppercase}
+h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(52px,11vw,112px);line-height:.92;letter-spacing:.06em}
+h1 em{display:block;font-style:italic;font-weight:400;font-size:.42em;letter-spacing:.18em;color:#e8dccb;margin-top:14px}
+.lead{max-width:520px;margin:22px 0 0;color:#d6c9b8;font-size:16px}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:14px 26px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font-size:13px;letter-spacing:.28em;text-transform:uppercase;transition:background .3s,color .3s}
+.cta:hover{background:var(--gold);color:#120f0c}
+main{max-width:1040px;margin:0 auto;padding:0 max(4vw,18px) 56px}
+section{margin-top:64px}
+.sec-h{display:flex;align-items:center;gap:16px;margin:0 0 22px}
+.sec-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+h2{font-family:var(--serif);font-size:30px;font-weight:400;margin:0;letter-spacing:.04em;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+h2 small{font-family:"Jost","Noto Sans KR",sans-serif;font-size:13px;color:var(--mute);font-weight:300;letter-spacing:.04em}
+.num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px}
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.item:hover{border-color:#4a3e2e}
+.item.sel{border-color:var(--gold)}
+.ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1a1612}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) contrast(1.02);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.item:hover .ph img{transform:scale(1.04)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(14,12,10,.85))}
+.ph h3{position:absolute;left:22px;bottom:14px;z-index:1;margin:0;font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:.12em;color:#fbf5ec}
+.body{padding:16px 22px 22px}
+.item p{margin:0 0 16px;color:var(--mute);font-size:14px;letter-spacing:.03em}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{min-height:50px;padding:6px 16px;border:1px solid var(--line);background:transparent;display:flex;gap:12px;align-items:baseline;transition:border-color .2s,background .2s}
+.opt:hover{border-color:#5a4b37}
+.opt b{font-weight:500;letter-spacing:.06em}
 .opt span{color:var(--mute);font-size:15px}
-.opt[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
-.opt[aria-pressed=true] span{color:var(--ink)}
-.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.day{flex:none;scroll-snap-align:start;width:64px;padding:8px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--card);text-align:center;line-height:1.3}
-.day b{display:block;font-size:21px;font-weight:600}
-.day small{color:var(--mute);font-size:13px}
-.day:disabled{opacity:.4;cursor:not-allowed}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
-.slot{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font-weight:500}
-.night{grid-column:1/-1;font-size:14px;color:var(--mute);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
-.slot:disabled{background:transparent;color:#b9ada4;text-decoration:line-through;cursor:not-allowed;border-style:dashed}
-.day[aria-pressed=true],.slot[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
-.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
-.fields{display:grid;gap:14px}
-label{display:grid;gap:6px;font-weight:500;font-size:15px}
-input{font-size:16px;min-height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);width:100%}
-.stepper{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:12px;background:var(--card);width:max-content}
-.stepper button{width:52px;height:48px;border:0;background:transparent;font-size:22px}
+.opt[aria-pressed=true]{border-color:var(--gold);background:var(--soft)}
+.opt[aria-pressed=true] span{color:var(--gold2)}
+/* booking */
+.days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;width:68px;padding:10px 0;border:1px solid var(--line);background:var(--card);text-align:center;line-height:1.35}
+.day b{display:block;font-family:var(--serif);font-size:26px;font-weight:500}
+.day small{color:var(--mute);font-size:12px;letter-spacing:.04em}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.slot{min-height:46px;border:1px solid var(--line);background:var(--card);font-weight:400;letter-spacing:.06em}
+.slot:not(:disabled):hover{border-color:#5a4b37}
+.night{grid-column:1/-1;font-size:13px;color:var(--mute);margin:10px 0 2px;padding-top:10px;border-top:1px dashed var(--line);letter-spacing:.04em}
+.slot:disabled{background:transparent;color:#5d544a;text-decoration:line-through;cursor:not-allowed;border-color:#221d18}
+.day[aria-pressed=true],.slot[aria-pressed=true]{border-color:var(--gold);background:var(--soft);color:var(--gold2)}
+.hint{color:var(--mute);font-size:13px;margin:10px 0 0;letter-spacing:.03em}
+.fields{display:grid;gap:16px;max-width:560px}
+label{display:grid;gap:8px;font-weight:400;font-size:14px;letter-spacing:.06em;color:#d8ccbd}
+input{font-size:16px;min-height:50px;padding:0 16px;border:1px solid var(--line);background:var(--card);width:100%;color:var(--ink)}
+input::placeholder{color:#6d6257}
+input:focus{border-color:var(--gold);outline:none}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);background:var(--card);width:max-content}
+.stepper button{width:52px;height:50px;border:0;background:transparent;font-size:20px;color:var(--gold2)}
 .stepper button:disabled{opacity:.3}
-.stepper output{min-width:64px;text-align:center;font-weight:600}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
-.check input{width:20px;min-height:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--acc)}
-.sum{margin-top:28px;background:var(--dark);color:#f4ece4;border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;box-shadow:0 -8px 24px rgba(33,27,24,.12)}
-.sum p{margin:0;font-size:14px;color:#cbbcb0}
-.sum strong{font-size:24px;font-weight:600}
-.go{grid-column:1/-1;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:17px}
-.go:disabled{opacity:.45;cursor:not-allowed}
-#msg{grid-column:1/-1;font-size:14px;color:#f1c3a4;min-height:1.2em}
-.done{margin-top:24px;background:var(--soft);border:1.5px solid var(--acc);border-radius:16px;padding:20px}
-.done h2{margin-bottom:4px}
+.stepper output{min-width:64px;text-align:center;font-family:var(--serif);font-size:22px}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:300;font-size:13px;color:var(--mute);letter-spacing:.02em}
+.check input{width:18px;min-height:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--gold)}
+.sum{position:sticky;bottom:12px;margin-top:48px;background:rgba(22,19,15,.94);backdrop-filter:blur(10px);border:1px solid #3a3125;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.sum p{margin:0;font-size:14px;color:#cdbfae;letter-spacing:.03em}
+.sum strong{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--gold2)}
+.go{grid-column:1/-1;min-height:54px;border:0;background:linear-gradient(135deg,#d6b47c,#b38c52);color:#15110c;font-weight:500;font-size:15px;letter-spacing:.24em;text-transform:uppercase}
+.go:disabled{opacity:.35;cursor:not-allowed}
+#msg{grid-column:1/-1;font-size:13px;color:#e0b98a;min-height:1.2em}
+.done{margin-top:28px;background:var(--card2);border:1px solid var(--gold);padding:24px}
+.done h2{margin-bottom:6px}
 .done p{margin:4px 0}
-.done button{margin-top:10px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:10px;background:transparent}
-footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px 40px;letter-spacing:.08em}
+.done button{margin-top:14px;min-height:46px;padding:0 20px;border:1px solid var(--gold);background:transparent;color:var(--gold2);letter-spacing:.12em}
+footer{text-align:center;color:#6f6458;font-size:12px;padding:40px 16px 56px;letter-spacing:.42em;font-family:var(--serif)}
 [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header>
  <div class="bar">
+  <span class="logo">ANBODY</span>
   <nav class="langs" aria-label="Language">
-   <button type="button" data-lang="en">English</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="ko">한국어</button>
+   <button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en">English</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button>
   </nav>
  </div>
- <h1>ANBODY<br>MASSAGE</h1>
- <p class="lead" data-t="lead"></p>
+ <div class="hero">
+  <p class="eyebrow" data-t="eyebrow"></p>
+  <h1>ANBODY<em>Massage &amp; Therapy</em></h1>
+  <p class="lead" data-t="lead"></p>
+  <a class="cta" href="#menuSec" data-t="cta"></a>
+ </div>
 </header>
 
 <main>
- <div class="menu" id="menu" role="group"></div>
+ <section id="menuSec">
+  <div class="sec-h"><h2><span class="num">01</span><span data-t="menuH"></span></h2></div>
+  <div class="menu" id="menu" role="group"></div>
+ </section>
 
  <div class="done" id="done" hidden>
   <h2 data-t="doneH"></h2>
@@ -93,18 +126,18 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px 40px
  </div>
 
  <section>
-  <h2><span data-t="dateH"></span><small id="monthLbl"></small></h2>
+  <div class="sec-h"><h2><span class="num">02</span><span data-t="dateH"></span><small id="monthLbl"></small></h2></div>
   <div class="days" id="days"></div>
  </section>
 
  <section>
-  <h2><span data-t="timeH"></span><small id="slotInfo"></small></h2>
+  <div class="sec-h"><h2><span class="num">03</span><span data-t="timeH"></span><small id="slotInfo"></small></h2></div>
   <div class="slots" id="slots"></div>
   <p class="hint" id="slotHint"></p>
  </section>
 
  <section>
-  <h2 data-t="infoH"></h2>
+  <div class="sec-h"><h2><span class="num">04</span><span data-t="infoH"></span></h2></div>
   <div class="fields">
    <label><span data-t="peopleL"></span>
     <div class="stepper"><button type="button" id="minus" aria-label="−">−</button><output id="pplOut">1</output><button type="button" id="plus" aria-label="+">+</button></div>
@@ -122,7 +155,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px 40px
   <div id="msg" role="status"></div>
  </div>
 </main>
-<footer>ANBODY MASSAGE</footer>
+<footer>ANBODY · MASSAGE &amp; THERAPY</footer>
 
 <script type="module">
 {
@@ -136,25 +169,25 @@ const parseD=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 
 const T={
-ko:{night:"자정 이후 · 다음 날 새벽",late:(o,l)=>`${o} 부터 · 마지막 예약 새벽 ${l}`,loc:"ko-KR",lead:"원하는 메뉴와 시간을 고르고 이름과 연락처만 남기면 예약이 끝나요.",dateH:"날짜",timeH:"시간",infoH:"예약자 정보",peopleL:"인원",nameL:"이름",phoneL:"연락처",phoneP:"010-1234-5678",
+ko:{night:"자정 이후 · 다음 날 새벽",late:(o,l)=>`${o} 부터 · 마지막 예약 새벽 ${l}`,loc:"ko-KR",eyebrow:"Premium Body Therapy",cta:"예약하기",menuH:"시그니처 메뉴",lead:"원하는 메뉴와 시간을 고르고 이름과 연락처만 남기면 예약이 끝나요.",dateH:"날짜",timeH:"시간",infoH:"예약자 정보",peopleL:"인원",nameL:"이름",phoneL:"연락처",phoneP:"010-1234-5678",
  agree:"예약 확인을 위해 이름과 연락처를 수집하는 데 동의합니다.",go:"예약하기",doneH:"예약이 접수되었어요",doneNote:"변경·취소는 매장으로 연락해 주세요.",again:"다른 예약 하기",
  min:"분",ppl:n=>n+"명",today:"오늘",off:"휴무",pick:"먼저 위 메뉴판에서 메뉴를 골라 주세요.",loading:"예약 현황을 불러오는 중…",free:n=>`예약 가능 ${n}개 · 줄 그어진 시간은 마감`,full:"남은 시간이 없어요. 다른 날짜를 골라 주세요.",
  needMenu:"메뉴를 선택해 주세요.",needTime:"시간을 선택해 주세요.",needInfo:"이름, 연락처, 동의 항목을 채워 주세요.",booking:"예약 중…",loadFail:"불러오지 못했어요. 새로고침해 주세요.",
  thanks:(d,b,n)=>`${d} ${b.start}–${b.end} · ${b.course} ${b.min}분 · ${b.people}명. ${n}님, 감사합니다.`,
  err:{taken:"방금 다른 분이 이 시간을 예약했어요. 다른 시간을 골라 주세요.",time:"예약할 수 없는 시간이에요.",date:"예약할 수 없는 날짜예요.",input:"입력 내용을 확인해 주세요.",server:"예약을 저장하지 못했어요. 잠시 후 다시 시도해 주세요."}},
-en:{night:"After midnight · early morning of the next day",late:(o,l)=>`From ${o} · last booking ${l} (after midnight)`,loc:"en-US",lead:"Choose a treatment and a time, leave your name and phone number, and you're booked. No sign-in needed.",dateH:"Date",timeH:"Time",infoH:"Your details",peopleL:"Guests",nameL:"Name",phoneL:"Phone number",phoneP:"+1 555 123 4567",
+en:{night:"After midnight · early morning of the next day",late:(o,l)=>`From ${o} · last booking ${l} (after midnight)`,loc:"en-US",eyebrow:"Premium Body Therapy",cta:"Book a treatment",menuH:"Signature Treatments",lead:"Choose a treatment and a time, leave your name and phone number, and you're booked. No sign-in needed.",dateH:"Date",timeH:"Time",infoH:"Your details",peopleL:"Guests",nameL:"Name",phoneL:"Phone number",phoneP:"+1 555 123 4567",
  agree:"I agree to share my name and phone number to confirm this booking.",go:"Book now",doneH:"Your booking is confirmed",doneNote:"To change or cancel, please contact the shop.",again:"Make another booking",
  min:" min",ppl:n=>n+(n>1?" guests":" guest"),today:"Today",off:"Closed",pick:"Choose a treatment from the menu above first.",loading:"Checking availability…",free:n=>`${n} times available · crossed-out times are taken`,full:"No times left. Please pick another date.",
  needMenu:"Please choose a treatment.",needTime:"Please choose a time.",needInfo:"Please fill in your name, phone number and the consent box.",booking:"Booking…",loadFail:"Couldn't load. Please refresh.",
  thanks:(d,b,n)=>`${d}, ${b.start}–${b.end} · ${b.course} ${b.min} min · ${T.en.ppl(b.people)}. Thank you, ${n}!`,
  err:{taken:"Someone just booked this time. Please choose another.",time:"That time can't be booked.",date:"That date can't be booked.",input:"Please check your details.",server:"Couldn't save your booking. Please try again shortly."}},
-zh:{night:"午夜以后 · 次日凌晨",late:(o,l)=>`${o} 起 · 最晚预约凌晨 ${l}`,loc:"zh-CN",lead:"选择项目和时间，留下姓名和电话即可完成预约，无需注册登录。",dateH:"日期",timeH:"时间",infoH:"预约信息",peopleL:"人数",nameL:"姓名",phoneL:"电话",phoneP:"+86 138 0000 0000",
+zh:{night:"午夜以后 · 次日凌晨",late:(o,l)=>`${o} 起 · 最晚预约凌晨 ${l}`,loc:"zh-CN",eyebrow:"Premium Body Therapy",cta:"立即预约",menuH:"招牌项目",lead:"选择项目和时间，留下姓名和电话即可完成预约，无需注册登录。",dateH:"日期",timeH:"时间",infoH:"预约信息",peopleL:"人数",nameL:"姓名",phoneL:"电话",phoneP:"+86 138 0000 0000",
  agree:"我同意提供姓名和电话用于确认预约。",go:"立即预约",doneH:"预约成功",doneNote:"如需更改或取消，请联系店铺。",again:"再预约一次",
  min:"分钟",ppl:n=>n+"人",today:"今天",off:"休息",pick:"请先在上方菜单中选择项目。",loading:"正在查询可预约时间…",free:n=>`可预约 ${n} 个时段 · 划线时段已约满`,full:"当天已约满，请选择其他日期。",
  needMenu:"请选择项目。",needTime:"请选择时间。",needInfo:"请填写姓名、电话并勾选同意。",booking:"预约中…",loadFail:"加载失败，请刷新页面。",
  thanks:(d,b,n)=>`${d} ${b.start}–${b.end} · ${b.course} ${b.min}分钟 · ${b.people}人。${n}，谢谢您！`,
  err:{taken:"该时段刚被预约，请选择其他时间。",time:"该时间无法预约。",date:"该日期无法预约。",input:"请检查填写内容。",server:"预约未能保存，请稍后再试。"}},
-ja:{night:"深夜0時以降 · 翌日の早朝",late:(o,l)=>`${o} から · 最終受付 深夜 ${l}`,loc:"ja-JP",lead:"メニューと時間を選び、お名前と電話番号を入力するだけで予約完了。ログイン不要です。",dateH:"日付",timeH:"時間",infoH:"ご予約者情報",peopleL:"人数",nameL:"お名前",phoneL:"電話番号",phoneP:"+81 90 1234 5678",
+ja:{night:"深夜0時以降 · 翌日の早朝",late:(o,l)=>`${o} から · 最終受付 深夜 ${l}`,loc:"ja-JP",eyebrow:"Premium Body Therapy",cta:"ご予約",menuH:"シグネチャーメニュー",lead:"メニューと時間を選び、お名前と電話番号を入力するだけで予約完了。ログイン不要です。",dateH:"日付",timeH:"時間",infoH:"ご予約者情報",peopleL:"人数",nameL:"お名前",phoneL:"電話番号",phoneP:"+81 90 1234 5678",
  agree:"予約確認のため、お名前と電話番号の提供に同意します。",go:"予約する",doneH:"ご予約を承りました",doneNote:"変更・キャンセルはお店までご連絡ください。",again:"別の予約をする",
  min:"分",ppl:n=>n+"名",today:"今日",off:"休み",pick:"まず上のメニューからお選びください。",loading:"空き状況を確認中…",free:n=>`予約可能 ${n}枠 · 線の入った時間は満席`,full:"この日は満席です。別の日をお選びください。",
  needMenu:"メニューをお選びください。",needTime:"時間をお選びください。",needInfo:"お名前・電話番号を入力し、同意にチェックしてください。",booking:"予約中…",loadFail:"読み込めませんでした。再読み込みしてください。",
@@ -181,8 +214,10 @@ async function api(path,opt){
  return j;
 }
 
+const IMG={sports:"1519823551278-64ac92734fb1","sports-aroma":"1544161515-4ab6ce6db874",aroma:"1515377905703-c4788e51af15","face-body":"1570172619644-dfd03ed5d881"};
+const img=id=>IMG[id]?`https://images.unsplash.com/photo-${IMG[id]}?w=900&q=70&auto=format&fit=crop`:"";
 function drawMenu(){
- $("menu").innerHTML=COURSES.map(c=>`<div class="item"><h3>${esc(c.name)}</h3><p>${esc(c.sub?.[lang]||"")}</p><div class="opts">${c.options.map(o=>`<button type="button" class="opt" data-c="${esc(c.id)}" data-m="${o.min}" aria-pressed="${state.course===c.id&&state.min===o.min}"><b>${o.min}${lang==="en"?"M":L().min}</b><span>${won(o.price)}</span></button>`).join("")}</div></div>`).join("");
+ $("menu").innerHTML=COURSES.map(c=>`<div class="item${state.course===c.id?" sel":""}"><div class="ph">${img(c.id)?`<img src="${img(c.id)}" alt="" loading="lazy" decoding="async">`:""}<h3>${esc(c.name)}</h3></div><div class="body"><p>${esc(c.sub?.[lang]||"")}</p><div class="opts">${c.options.map(o=>`<button type="button" class="opt" data-c="${esc(c.id)}" data-m="${o.min}" aria-pressed="${state.course===c.id&&state.min===o.min}"><b>${o.min}${lang==="en"?" min":L().min}</b><span>${won(o.price)}</span></button>`).join("")}</div></div></div>`).join("");
 }
 function drawDays(){
  const t=parseD(TODAY),list=[];
