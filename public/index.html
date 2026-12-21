@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ANBODY MASSAGE · Booking</title>
+<meta name="theme-color" content="#0e0c0a">
 <meta name="description" content="ANBODY MASSAGE online booking · 온라인 예약 · 在线预约 · オンライン予約">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -22,7 +23,7 @@ header{position:relative;min-height:min(92vh,760px);display:flex;flex-direction:
 .bar{width:100%;max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-family:var(--serif);font-weight:500;letter-spacing:.32em;font-size:15px}
 .langs{display:flex;gap:2px;flex-wrap:wrap}
-.langs button{min-height:36px;padding:0 12px;border:0;border-bottom:1px solid transparent;background:transparent;color:rgba(246,239,230,.7);font-size:13px;letter-spacing:.08em}
+.langs button{min-height:44px;padding:0 12px;border:0;border-bottom:1px solid transparent;background:transparent;color:rgba(246,239,230,.7);font-size:13px;letter-spacing:.08em}
 .langs button[aria-pressed=true]{color:var(--gold2);border-bottom-color:var(--gold)}
 .hero{width:100%;max-width:1040px;margin:0 auto}
 .eyebrow{margin:0 0 18px;color:var(--gold2);font-size:12px;letter-spacing:.42em;text-transform:uppercase}
@@ -49,16 +50,18 @@ h2 small{font-family:"Jost","Noto Sans KR",sans-serif;font-size:13px;color:var(-
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(14,12,10,.85))}
 .ph h3{position:absolute;left:22px;bottom:14px;z-index:1;margin:0;font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:.12em;color:#fbf5ec}
 .body{padding:16px 22px 22px}
-.item p{margin:0 0 16px;color:var(--mute);font-size:14px;letter-spacing:.03em}
+.item .sub{display:block;margin:0 0 8px;color:var(--gold);font-size:12px;letter-spacing:.14em}
+.item p{margin:0 0 18px;color:var(--mute);font-size:14px;line-height:1.75;letter-spacing:.02em;word-break:keep-all}
 .opts{display:flex;flex-wrap:wrap;gap:10px}
 .opt{min-height:50px;padding:6px 16px;border:1px solid var(--line);background:transparent;display:flex;gap:12px;align-items:baseline;transition:border-color .2s,background .2s}
 .opt:hover{border-color:#5a4b37}
 .opt b{font-weight:500;letter-spacing:.06em}
 .opt span{color:var(--mute);font-size:15px}
-.opt[aria-pressed=true]{border-color:var(--gold);background:var(--soft)}
-.opt[aria-pressed=true] span{color:var(--gold2)}
+.opt[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#15110c}
+.opt[aria-pressed=true] span{color:#3a2e1f}
 /* booking */
-.days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.days::-webkit-scrollbar{display:none}
 .day{flex:none;scroll-snap-align:start;width:68px;padding:10px 0;border:1px solid var(--line);background:var(--card);text-align:center;line-height:1.35}
 .day b{display:block;font-family:var(--serif);font-size:26px;font-weight:500}
 .day small{color:var(--mute);font-size:12px;letter-spacing:.04em}
@@ -67,8 +70,9 @@ h2 small{font-family:"Jost","Noto Sans KR",sans-serif;font-size:13px;color:var(-
 .slot{min-height:46px;border:1px solid var(--line);background:var(--card);font-weight:400;letter-spacing:.06em}
 .slot:not(:disabled):hover{border-color:#5a4b37}
 .night{grid-column:1/-1;font-size:13px;color:var(--mute);margin:10px 0 2px;padding-top:10px;border-top:1px dashed var(--line);letter-spacing:.04em}
-.slot:disabled{background:transparent;color:#5d544a;text-decoration:line-through;cursor:not-allowed;border-color:#221d18}
-.day[aria-pressed=true],.slot[aria-pressed=true]{border-color:var(--gold);background:var(--soft);color:var(--gold2)}
+.slot:disabled{background:transparent;color:#4f473e;cursor:not-allowed;border-color:#221d18;border-style:dashed}
+.day[aria-pressed=true],.slot[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:#15110c;font-weight:500}
+.day[aria-pressed=true] small{color:#3a2e1f}
 .hint{color:var(--mute);font-size:13px;margin:10px 0 0;letter-spacing:.03em}
 .fields{display:grid;gap:16px;max-width:560px}
 label{display:grid;gap:8px;font-weight:400;font-size:14px;letter-spacing:.06em;color:#d8ccbd}
@@ -78,21 +82,42 @@ input:focus{border-color:var(--gold);outline:none}
 .stepper{display:flex;align-items:center;border:1px solid var(--line);background:var(--card);width:max-content}
 .stepper button{width:52px;height:50px;border:0;background:transparent;font-size:20px;color:var(--gold2)}
 .stepper button:disabled{opacity:.3}
-.stepper output{min-width:64px;text-align:center;font-family:var(--serif);font-size:22px}
-.check{display:flex;gap:12px;align-items:flex-start;font-weight:300;font-size:13px;color:var(--mute);letter-spacing:.02em}
-.check input{width:18px;min-height:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--gold)}
-.sum{position:sticky;bottom:12px;margin-top:48px;background:rgba(22,19,15,.94);backdrop-filter:blur(10px);border:1px solid #3a3125;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.stepper output{min-width:64px;text-align:center;font-size:18px;font-weight:400}
+.check{display:flex;gap:12px;align-items:center;padding:6px 0;cursor:pointer;font-weight:300;font-size:14px;line-height:1.5;color:var(--mute);letter-spacing:.02em}
+.check input{width:24px;min-height:24px;height:24px;flex:none;margin:0;accent-color:var(--gold)}
+.sum{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;margin-top:48px;background:rgba(22,19,15,.94);backdrop-filter:blur(10px);border:1px solid #3a3125;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.nw{white-space:nowrap}
 .sum p{margin:0;font-size:14px;color:#cdbfae;letter-spacing:.03em}
 .sum strong{font-family:var(--serif);font-size:30px;font-weight:500;color:var(--gold2)}
 .go{grid-column:1/-1;min-height:54px;border:0;background:linear-gradient(135deg,#d6b47c,#b38c52);color:#15110c;font-weight:500;font-size:15px;letter-spacing:.24em;text-transform:uppercase}
 .go:disabled{opacity:.35;cursor:not-allowed}
-#msg{grid-column:1/-1;font-size:13px;color:#e0b98a;min-height:1.2em}
+#msg{grid-column:1/-1;font-size:13px;color:#e0b98a}
+#msg:empty{display:none}
 .done{margin-top:28px;background:var(--card2);border:1px solid var(--gold);padding:24px}
 .done h2{margin-bottom:6px}
 .done p{margin:4px 0}
 .done button{margin-top:14px;min-height:46px;padding:0 20px;border:1px solid var(--gold);background:transparent;color:var(--gold2);letter-spacing:.12em}
 footer{text-align:center;color:#6f6458;font-size:12px;padding:40px 16px 56px;letter-spacing:.42em;font-family:var(--serif)}
 [hidden]{display:none!important}
+section{scroll-margin-top:16px}
+@media (max-width:640px){
+ header{min-height:88svh;padding-bottom:48px}
+ section{margin-top:52px}
+ h2{font-size:26px}
+ .ph h3{font-size:24px;left:18px}
+ .body{padding:14px 18px 18px}
+ .item p{font-size:15px}
+ .opts{display:grid;grid-template-columns:1fr 1fr}
+ .opt{justify-content:center;padding:6px 10px;gap:8px}
+ .slots{grid-template-columns:repeat(3,1fr)}
+ .slot{min-height:48px;font-size:16px}
+ .fields{gap:18px}
+ .sum{margin:36px -6px 0;padding:12px 14px;gap:4px 12px}
+ .sum p{font-size:13px;line-height:1.45}
+ .sum strong{font-size:24px}
+ .go{min-height:50px;font-size:14px;letter-spacing:.2em}
+ #msg{font-size:12px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -118,25 +143,18 @@ footer{text-align:center;color:#6f6458;font-size:12px;padding:40px 16px 56px;let
   <div class="menu" id="menu" role="group"></div>
  </section>
 
- <div class="done" id="done" hidden>
-  <h2 data-t="doneH"></h2>
-  <p id="doneTxt"></p>
-  <p class="hint" data-t="doneNote"></p>
-  <button type="button" id="again" data-t="again"></button>
- </div>
-
- <section>
+ <section id="dateSec">
   <div class="sec-h"><h2><span class="num">02</span><span data-t="dateH"></span><small id="monthLbl"></small></h2></div>
   <div class="days" id="days"></div>
  </section>
 
- <section>
+ <section id="timeSec">
   <div class="sec-h"><h2><span class="num">03</span><span data-t="timeH"></span><small id="slotInfo"></small></h2></div>
   <div class="slots" id="slots"></div>
   <p class="hint" id="slotHint"></p>
  </section>
 
- <section>
+ <section id="infoSec">
   <div class="sec-h"><h2><span class="num">04</span><span data-t="infoH"></span></h2></div>
   <div class="fields">
    <label><span data-t="peopleL"></span>
@@ -148,7 +166,14 @@ footer{text-align:center;color:#6f6458;font-size:12px;padding:40px 16px 56px;let
   </div>
  </section>
 
- <div class="sum">
+ <div class="done" id="done" hidden>
+  <h2 data-t="doneH"></h2>
+  <p id="doneTxt"></p>
+  <p class="hint" data-t="doneNote"></p>
+  <button type="button" id="again" data-t="again"></button>
+ </div>
+
+ <div class="sum" id="sum" hidden>
   <p id="sumLine">—</p>
   <strong id="sumPrice">₩0</strong>
   <button class="go" id="go" type="button" disabled data-t="go"></button>
@@ -217,7 +242,7 @@ async function api(path,opt){
 const IMG={sports:"1519823551278-64ac92734fb1","sports-aroma":"1544161515-4ab6ce6db874",aroma:"1515377905703-c4788e51af15","face-body":"1570172619644-dfd03ed5d881"};
 const img=id=>IMG[id]?`https://images.unsplash.com/photo-${IMG[id]}?w=900&q=70&auto=format&fit=crop`:"";
 function drawMenu(){
- $("menu").innerHTML=COURSES.map(c=>`<div class="item${state.course===c.id?" sel":""}"><div class="ph">${img(c.id)?`<img src="${img(c.id)}" alt="" loading="lazy" decoding="async">`:""}<h3>${esc(c.name)}</h3></div><div class="body"><p>${esc(c.sub?.[lang]||"")}</p><div class="opts">${c.options.map(o=>`<button type="button" class="opt" data-c="${esc(c.id)}" data-m="${o.min}" aria-pressed="${state.course===c.id&&state.min===o.min}"><b>${o.min}${lang==="en"?" min":L().min}</b><span>${won(o.price)}</span></button>`).join("")}</div></div></div>`).join("");
+ $("menu").innerHTML=COURSES.map(c=>`<div class="item${state.course===c.id?" sel":""}"><div class="ph">${img(c.id)?`<img src="${img(c.id)}" alt="" loading="lazy" decoding="async">`:""}<h3>${esc(c.name)}</h3></div><div class="body"><span class="sub">${esc(c.sub?.[lang]||"")}</span><p>${esc(c.desc?.[lang]||"")}</p><div class="opts">${c.options.map(o=>`<button type="button" class="opt" data-c="${esc(c.id)}" data-m="${o.min}" aria-pressed="${state.course===c.id&&state.min===o.min}"><b>${o.min}${lang==="en"?" min":L().min}</b><span>${won(o.price)}</span></button>`).join("")}</div></div></div>`).join("");
 }
 function drawDays(){
  const t=parseD(TODAY),list=[];
@@ -233,8 +258,8 @@ function drawSlots(){
  const opts=[];
  for(let m=SHOP.openMin;m<=SHOP.lastMin;m+=SHOP.step)opts.push(m);
  let free=0;
- $("slots").innerHTML=opts.map(m=>{let ok=!(isToday&&m<=nowM);for(let x=m;x<m+state.min;x+=SHOP.step)if(taken.has(hm(x)))ok=false;if(ok)free++;
-  return (m===1440?`<p class="night">${esc(L().night)}</p>`:"")+`<button type="button" class="slot" data-m="${m}" aria-pressed="${state.start===m}" ${ok&&!loading?"":"disabled"}>${disp(m)}</button>`}).join("");
+ $("slots").innerHTML=opts.filter(m=>!(isToday&&m<=nowM)).map(m=>{let ok=true;for(let x=m;x<m+state.min;x+=SHOP.step)if(taken.has(hm(x)))ok=false;if(ok)free++;
+  return (m===1440&&!(isToday&&nowM>=1440)?`<p class="night">${esc(L().night)}</p>`:"")+`<button type="button" class="slot" data-m="${m}" aria-pressed="${state.start===m}" ${ok&&!loading?"":"disabled"}>${disp(m)}</button>`}).join("");
  $("slotInfo").textContent=L().late(SHOP.open,SHOP.lastStart);
  $("slotHint").textContent=loading?L().loading:free?L().free(free):L().full;
 }
@@ -244,7 +269,8 @@ function drawSum(){
  if(c)parts.push(`${c.name} ${state.min}${L().min}`);
  if(state.date)parts.push(state.start!=null?fmtDay(realDate(state.date,state.start))+" "+disp(state.start):fmtDay(state.date));
  parts.push(L().ppl(state.people));
- $("sumLine").textContent=parts.join(" · ");
+ $("sum").hidden=!c||!$("done").hidden;
+ $("sumLine").innerHTML=parts.map(x=>`<span class="nw">${esc(x)}</span>`).join(" · ");
  $("sumPrice").textContent=won(o?o.price*state.people:0);
  $("pplOut").textContent=state.people;
  $("minus").disabled=state.people<=1;$("plus").disabled=SHOP?state.people>=SHOP.maxPeople:true;
@@ -273,13 +299,13 @@ async function loadTaken(){
 }
 
 document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;lang=b.dataset.lang;try{localStorage.setItem("lang",lang)}catch{}lastErr="";applyLang()});
-$("menu").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;state.course=b.dataset.c;state.min=+b.dataset.m;state.start=null;lastErr="";drawMenu();drawSlots();drawSum();$("days").scrollIntoView({behavior:"smooth",block:"center"})});
-$("days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b||b.disabled)return;state.date=b.dataset.d;state.start=null;lastErr="";drawDays();drawSum();loadTaken()});
-$("slots").addEventListener("click",e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;state.start=+b.dataset.m;lastErr="";drawSlots();drawSum()});
+$("menu").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;state.course=b.dataset.c;state.min=+b.dataset.m;state.start=null;lastErr="";drawMenu();drawSlots();drawSum();$("dateSec").scrollIntoView({behavior:"smooth",block:"start"})});
+$("days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b||b.disabled)return;state.date=b.dataset.d;state.start=null;lastErr="";drawDays();drawSum();loadTaken();if(state.min)$("timeSec").scrollIntoView({behavior:"smooth",block:"start"})});
+$("slots").addEventListener("click",e=>{const b=e.target.closest(".slot");if(!b||b.disabled)return;state.start=+b.dataset.m;lastErr="";drawSlots();drawSum();$("infoSec").scrollIntoView({behavior:"smooth",block:"start"})});
 $("minus").addEventListener("click",()=>{if(state.people>1){state.people--;drawSum()}});
 $("plus").addEventListener("click",()=>{if(state.people<SHOP.maxPeople){state.people++;drawSum()}});
 for(const id of["name","phone","agree"])$(id).addEventListener("input",()=>{lastErr="";drawSum()});
-$("again").addEventListener("click",()=>{$("done").hidden=true;scrollTo({top:0,behavior:"smooth"})});
+$("again").addEventListener("click",()=>{$("done").hidden=true;drawSum();scrollTo({top:0,behavior:"smooth"})});
 
 $("go").addEventListener("click",async()=>{
  if(!state.min||state.start==null||busy)return;
